@@ -1,0 +1,349 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home - Clarice Tech-Savvies";
+}
+
+<!-- Hero/Introduction Section -->
+<section class="bg-gray-50 py-12 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Are you a tech savvie in this modern world?</h2>
+        <p class="text-lg text-gray-600 mb-6">
+            Do you keep up-to-date with today's leading tech? WELL this website is just for you!
+            Welcome to Clarice Tech-Savvies - a place to teach and offer the best tech service ever!
+        </p>
+        <p class="text-lg text-gray-600 mb-6">
+            Every month we host online classes with detailed lessons about different tech. From phones to laptops to HDMI cables.
+            Along with the classes there are a range of tech worthy services offered.
+        </p>
+
+        <div class="bg-teal-100 border-l-4 border-teal-500 p-4 mb-6 text-left">
+            <p class="text-teal-700 font-semibold">
+                For the month of November, our classes will be based on photography and Cameras
+            </p>
+            <p class="text-teal-600 mt-2">
+                And the best part? Our classes are all 49.99 USD each. Yes just 49.99 USD
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Registration Form Section -->
+<section class="bg-white py-12 px-4">
+    <div class="max-w-md mx-auto">
+        <h2 class="text-2xl font-bold text-center mb-6">Register for November Photography Classes</h2>
+
+        <!-- Registration Form -->
+        <form method="post" class="space-y-4 bg-teal-50 p-6 rounded-lg shadow-md">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="firstName" class="block text-sm font-medium text-gray-700">First Name</label>
+                    <input type="text" id="firstName" name="FirstName" required
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                </div>
+                <div>
+                    <label for="lastName" class="block text-sm font-medium text-gray-700">Last Name</label>
+                    <input type="text" id="lastName" name="LastName" required
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+                </div>
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" id="email" name="Email" required
+                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500">
+            </div>
+
+            <button type="submit" class="w-full bg-teal-600 text-white py-2 px-4 rounded-md hover:bg-teal-700 transition duration-200">
+                Register Now - $49.99
+            </button>
+        </form>
+
+        <!-- Display success message if registration was successful -->
+        @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+        {
+            <div class="mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
+                @Model.SuccessMessage
+            </div>
+        }
+
+        <div class="mt-6 text-center">
+            <p class="text-gray-600">
+                Find the payment gateway on the right and for any assistance feel free to ask our Savvie Live Chat Bot
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="bg-teal-600 text-white py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-8">Our Tech Services</h2>
+
+        <div class="text-center mb-8">
+            <h3 class="text-2xl font-semibold mb-4">Oh hi, Are you here for our services?</h3>
+            <p class="text-lg mb-6">Our range of tech worthy services include the following:</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-teal-700 p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3">Laptop Services</h3>
+                <p>Free software installation and data transfers</p>
+            </div>
+
+            <div class="bg-teal-700 p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3">Mobile Devices</h3>
+                <p>Repairs for Samsung, Apple, and other brands</p>
+            </div>
+
+            <div class="bg-teal-700 p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3">Cameras & Photography</h3>
+                <p>Sales, rentals, and event photography services</p>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <p class="text-lg">
+                Maybe you're not looking to buy a camera just for 1 special event, that's why we offer to do it for you.
+            </p>
+            <p class="text-lg font-semibold mt-4">
+                YES, WE ALSO DO EVENT PHOTOGRAPHY. Have a look at some of our best Work below.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Live Chat & Payment Demo Section -->
+<section class="bg-white py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-8">Live Support & Payment</h2>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Live Chat Column -->
+            <div class="lg:col-span-2 bg-gray-50 p-6 rounded-lg shadow">
+                <h3 class="text-2xl font-bold text-primary mb-4">Live Customer Support</h3>
+
+                <div id="chat-messages" class="h-64 overflow-y-auto bg-white p-4 rounded border mb-4 space-y-3">
+                    <div class="text-center text-gray-500">Chat functionality demo - Start a conversation with our support team</div>
+                </div>
+
+                <div class="flex">
+                    <input type="text" id="message-input" placeholder="Type your message here..."
+                           class="flex-grow p-3 border border-gray-300 rounded-l-lg focus:ring-primary focus:border-primary">
+                    <button onclick="demoChat()"
+                            class="bg-primary text-white font-semibold py-3 px-6 rounded-r-lg hover:bg-indigo-700 transition duration-200">
+                        Send
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payment Column -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow">
+                <h3 class="text-2xl font-bold text-secondary mb-4">Payment Gateway</h3>
+
+                <div id="payment-form">
+                    <p class="text-gray-600 mb-4 text-sm">
+                        This is a simulated payment form demonstrating the front-end flow.
+                        In a real application, the data would be securely sent to your server.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Amount to Pay (USD)</label>
+                            <input type="text" value="49.99" readonly
+                                   class="mt-1 block w-full rounded-lg border-gray-300 bg-gray-100 p-3 text-lg font-bold">
+                        </div>
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                            <input type="text" id="name" placeholder="John Doe"
+                                   class="mt-1 block w-full rounded-lg border border-gray-300 p-2 focus:ring-secondary focus:border-secondary">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="email" placeholder="john@example.com"
+                                   class="mt-1 block w-full rounded-lg border border-gray-300 p-2 focus:ring-secondary focus:border-secondary">
+                        </div>
+                    </div>
+
+                    <button onclick="simulatePayment()"
+                            class="mt-6 w-full bg-secondary text-white font-bold py-3 rounded-lg hover:bg-purple-700 transition duration-200">
+                        Pay Now (Simulated)
+                    </button>
+                </div>
+
+                <!-- Success Message (hidden by default) -->
+                <div id="payment-success" class="hidden text-center p-6 bg-green-50 border border-green-300 rounded-lg mt-4">
+                    <svg class="mx-auto h-12 w-12 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <h3 class="mt-2 text-xl font-semibold text-green-800">Payment Successful!</h3>
+                    <p class="mt-1 text-sm text-green-700">
+                        Transaction ID: <span class="font-mono text-sm bg-green-100 p-1 rounded">MOCK-12345678</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="bg-gray-100 py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-8">Our Photography Work</h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- Actual Images from wwwroot/images -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/1.jpg" alt="Photography work 1" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Flowers Bouquet</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/2.jpg" alt="Photography work 2" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Hand Paintings</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/3.jpg" alt="Photography work 3" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Blooming Tree</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/4.jpg" alt="Photography work 4" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Sleepy Ria</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/5.jpg" alt="Photography work 5" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Frosted Cupcake</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/6.jpg" alt="Photography work 6" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Rose Bouquet</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/7.jpg" alt="Photography work 7" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Pink Flower</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/8.jpg" alt="Photography work 8" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Blossom season</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/9.jpg" alt="Photography work 9" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Ria the pitbull</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/10.jpg" alt="Photography work 10" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Kitty Cat</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/11.jpg" alt="Photography work 11" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Ocean Landscape</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+                <img src="~/images/12.jpg" alt="Photography work 12" class="w-full h-48 object-cover">
+                <div class="p-3 text-center">
+                    <p class="text-sm text-gray-600">Field Landscape</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 text-center text-gray-600">
+            <p>Explore our diverse photography portfolio showcasing various styles and events.</p>
+        </div>
+    </div>
+</section>
+<div>
+
+</div>
+@section Scripts {
+    <script>
+        // Simple demo chat function
+        function demoChat() {
+            const messageInput = document.getElementById('message-input');
+            const chatMessages = document.getElementById('chat-messages');
+
+            if (messageInput.value.trim()) {
+                // Add user message
+                const userMessageDiv = document.createElement('div');
+                userMessageDiv.className = 'bg-blue-100 p-3 rounded-lg ml-4';
+                userMessageDiv.innerHTML = '<span class="block text-xs text-blue-600 font-semibold mb-1">You</span>' + messageInput.value;
+                chatMessages.appendChild(userMessageDiv);
+
+                messageInput.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Simulate auto-reply after 1 second
+                setTimeout(() => {
+                    const replyDiv = document.createElement('div');
+                    replyDiv.className = 'bg-gray-200 p-3 rounded-lg mr-4';
+                    replyDiv.innerHTML = '<span class="block text-xs text-gray-600 font-semibold mb-1">Support</span>Thank you for your message! Our team will respond shortly. How can we assist you with our tech services?';
+                    chatMessages.appendChild(replyDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        // Simulate payment process
+        function simulatePayment() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            if (!name || !email) {
+                alert('Please fill in all required fields (Name and Email).');
+                return;
+            }
+
+            const paymentForm = document.getElementById('payment-form');
+            const paymentSuccess = document.getElementById('payment-success');
+            const payButton = document.querySelector('button[onclick="simulatePayment()"]');
+
+            // Show processing state
+            payButton.textContent = 'Processing...';
+            payButton.disabled = true;
+
+            // Simulate payment processing delay
+            setTimeout(() => {
+                paymentForm.style.display = 'none';
+                paymentSuccess.classList.remove('hidden');
+            }, 2000);
+        }
+
+        // Allow sending message with Enter key
+        document.getElementById('message-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                demoChat();
+            }
+        });
+    </script>
+}
